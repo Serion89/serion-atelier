@@ -170,3 +170,75 @@ export function matches(work: Work, query: string): boolean {
   if (!q) return true;
   return fold([work.title, work.subtitle, work.summary, work.discipline, work.stack, ...work.notes].join(" ")).includes(q);
 }
+
+/** Skills by area. `ids` name the works that show each skill; empty means shown by this site or the toolchain only. */
+export const skills: { area: string; shown: string; items: { name: string; ids: string[] }[] }[] = [
+  {
+    area: "Languages",
+    shown: "Shown in Salivo, salivo-compiler, this site, GameVault and the AI Corpus.",
+    items: [
+      { name: "Salivo", ids: ["salivo", "kiln", "corpus"] },
+      { name: "Rust", ids: ["salivo"] },
+      { name: "TypeScript", ids: [] },
+      { name: "JavaScript", ids: ["gamevault"] },
+      { name: "Python", ids: ["corpus"] },
+      { name: "C", ids: ["salivo"] },
+      { name: "PowerShell", ids: ["salivo"] },
+    ],
+  },
+  {
+    area: "Compilers",
+    shown: "Shown in Salivo Stage 3 and Kiln.",
+    items: [
+      { name: "Lexing and Pratt parsing", ids: ["salivo"] },
+      { name: "Type and ownership analysis", ids: ["salivo"] },
+      { name: "SSA optimization", ids: ["salivo", "kiln"] },
+      { name: "x86-64 code generation", ids: ["kiln"] },
+      { name: "Self-hosting bootstrap", ids: ["salivo"] },
+      { name: "PDB and DWARF debug info", ids: ["kiln"] },
+    ],
+  },
+  {
+    area: "Systems",
+    shown: "Shown in Salivo and its benchmark suite.",
+    items: [
+      { name: "Memory without a GC", ids: ["salivo"] },
+      { name: "Runtime in C", ids: ["salivo"] },
+      { name: "WebAssembly", ids: ["salivo"] },
+      { name: "Benchmarking", ids: ["salivo", "kiln"] },
+    ],
+  },
+  {
+    area: "Tooling",
+    shown: "Shown in the Salivo SDK and spm.",
+    items: [
+      { name: "Language server", ids: ["salivo"] },
+      { name: "VS Code extension", ids: ["salivo"] },
+      { name: "Package manager", ids: ["salivo"] },
+      { name: "Installers and winget", ids: ["salivo", "codeui"] },
+      { name: "CI", ids: ["salivo"] },
+    ],
+  },
+  {
+    area: "Frontend and apps",
+    shown: "Shown in this site, GameVault and CodeUI.",
+    items: [
+      { name: "React", ids: ["gamevault"] },
+      { name: "Vite", ids: [] },
+      { name: "Tailwind", ids: [] },
+      { name: "Motion", ids: [] },
+      { name: "Electron", ids: ["gamevault"] },
+      { name: "Capacitor", ids: ["gamevault"] },
+      { name: "Desktop IDE", ids: ["codeui"] },
+    ],
+  },
+  {
+    area: "AI",
+    shown: "Shown in Head Chef, Claude Hates You and the AI Corpus.",
+    items: [
+      { name: "Claude Code skills", ids: ["chef", "hates"] },
+      { name: "Multi-agent workflows", ids: ["chef"] },
+      { name: "Training datasets", ids: ["corpus"] },
+    ],
+  },
+];

@@ -48,22 +48,22 @@ export default function LightStudy() {
       </Reveal>
       <LineReveal lines={["Ownership,", "seen in raking light."]} accentLast className="mt-3 text-4xl font-light md:text-6xl" />
       <Reveal delay={0.1}>
-        <p className="mt-4 max-w-xl text-dust">Move the lamp over the page to read the notes in the margin.</p>
+        <p className="mt-4 max-w-xl text-dust">Move the lamp over the page to read the notes in the margin. On a phone, tap the page or use the slider.</p>
       </Reveal>
 
       <Reveal delay={0.15}>
         <div
           ref={surface}
-          onPointerMove={follow}
+          onPointerMove={(e) => e.pointerType !== "touch" && follow(e)}
           onPointerDown={follow}
-          className="relative mt-10 grid touch-none select-none gap-6 overflow-hidden border border-parchment/15 bg-soot p-6 md:grid-cols-[1.4fr_1fr] md:p-10"
+          className="relative mt-10 grid touch-pan-y select-none gap-6 overflow-hidden border border-parchment/15 bg-soot p-6 md:grid-cols-[1.4fr_1fr] md:p-10"
         >
           <pre className="min-w-0 overflow-x-auto font-mono text-[13px] leading-[1.75] text-parchment md:text-sm">
             <code>{code}</code>
           </pre>
-          <div className="relative min-h-48">
+          <div className="relative space-y-4 md:min-h-48 md:space-y-0">
             {notes.map((n) => (
-              <p key={n.text} style={{ top: n.top }} className="absolute -translate-y-1/2 border-l-2 border-ember pl-3 italic text-ember">
+              <p key={n.text} style={{ top: n.top }} className="border-l-2 md:absolute md:-translate-y-1/2 border-ember pl-3 italic text-ember">
                 {n.text}
               </p>
             ))}

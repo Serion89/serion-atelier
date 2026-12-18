@@ -8,10 +8,12 @@ import LightStudy from "./components/LightStudy";
 import Pipeline from "./components/Pipeline";
 import Reveal, { EASE, LineReveal } from "./components/Reveal";
 import { Benchmarks, Stats } from "./components/Numbers";
+import Skills, { type SkillPick } from "./components/Skills";
 import { setAmbient } from "./lib/ambient";
 
 const nav = [
   ["Works", "works"],
+  ["Skills", "skills"],
   ["Pipeline", "pipeline"],
   ["Numbers", "numbers"],
   ["Table", "table"],
@@ -167,10 +169,10 @@ function Hero() {
   );
 }
 
-function Works({ onOpen }: { onOpen: (w: Work) => void }) {
+function Works({ onOpen, skill, onClearSkill }: { onOpen: (w: Work) => void; skill: SkillPick | null; onClearSkill: () => void }) {
   const [filter, setFilter] = useState<Discipline | "All">("All");
   const [query, setQuery] = useState("");
-  const shown = useMemo(() => works.filter((w) => (filter === "All" || w.discipline === filter) && matches(w, query)), [filter, query]);
+  const shown = useMemo(() => works.filter((w) => (skill ? skill.ids.includes(w.id) : filter === "All" || w.discipline === filter) && matches(w, query)), [filter, query, skill]);
 
   return (
     <section id="works" className="mx-auto max-w-6xl px-6 py-28">
@@ -190,12 +192,18 @@ function Works({ onOpen }: { onOpen: (w: Work) => void }) {
       <Reveal delay={0.15}>
         <div role="group" aria-label="Filter by discipline" className="mt-8 flex flex-wrap gap-2">
           {(["All", ...disciplines] as const).map((d) => (
-            <button key={d} type="button" aria-pressed={filter === d} onClick={() => setFilter(d)} className={`border px-3 py-1.5 font-mono text-xs transition-colors ${filter === d ? "border-ember bg-ember text-ink" : "border-parchment/20 text-dust hover:border-parchment/50 hover:text-parchment"}`}>
+            <button key={d} type="button" aria-pressed={!skill && filter === d} onClick={() => { setFilter(d); onClearSkill(); }} className={`border px-3 py-1.5 font-mono text-xs transition-colors ${!skill && filter === d ? "border-ember bg-ember text-ink" : "border-parchment/20 text-dust hover:border-parchment/50 hover:text-parchment"}`}>
               {d}
             </button>
           ))}
         </div>
       </Reveal>
+      {skill && (
+        <p className="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs text-dust">
+          Works that use <span className="text-ember">{skill.name}</span>
+          <button type="button" onClick={onClearSkill} className="border border-parchment/25 px-3 py-1.5 text-parchment hover:border-ember hover:text-ember">Show all ✕</button>
+        </p>
+      )}
 
       <p className="sr-only" aria-live="polite">{shown.length} works shown</p>
       {shown.length === 0 ? (
@@ -203,7 +211,7 @@ function Works({ onOpen }: { onOpen: (w: Work) => void }) {
       ) : (
         <ul className="mt-12 grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((w, i) => (
-            <li key={w.id} className={filter === "All" && !query.trim() && (w.id === "salivo" || w.id === "codeui") ? "lg:col-span-2" : ""}>
+            <li key={w.id} className={!skill && filter === "All" && !query.trim() && (w.id === "salivo" || w.id === "codeui") ? "lg:col-span-2" : ""}>
               <Reveal delay={(i % 3) * 0.1}>
                 <button type="button" onClick={() => onOpen(w)} className="group block w-full text-left" aria-label={`Open ${w.title}`}>
                   <div className="relative overflow-hidden border border-parchment/10">
@@ -276,6 +284,11 @@ function Footer({ onAbout }: { onAbout: () => void }) {
 
 export default function App() {
   const [open, setOpen] = useState<Work | null>(null);
+  const [skill, setSkill] = useState<SkillPick | null>(null);
+  const pickSkill = (s: SkillPick) => {
+    setSkill(s);
+    document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
+  };
   const about = useRef<HTMLDialogElement>(null);
   const showAbout = () => about.current?.showModal();
 
@@ -286,7 +299,8 @@ export default function App() {
       <main>
         <Hero />
         <Stats />
-        <Works onOpen={setOpen} />
+        <Works onOpen={setOpen} skill={skill} onClearSkill={() => setSkill(null)} />
+        <Skills onPick={pickSkill} />
         <Pipeline />
         <Benchmarks />
         <BootstrapTable />

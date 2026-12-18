@@ -6,6 +6,7 @@ Personal site of Sahil Bhatt (Serion89): Salivo, its self-hosted compiler, the K
 
 - A full-screen entrance with staged type and gentle scroll motion.
 - Seven works with discipline filters and accent-insensitive search.
+- A skills section where each skill links to the works that use it.
 - A pinned scroll section that walks the seven compiler passes, counters and benchmark bars from BENCHMARKS.md.
 - A work viewer (native `<dialog>`) with zoom buttons, wheel zoom, pointer panning and keyboard control (arrows pan, `+` / `-` zoom, `0` resets).
 - A three-stage bootstrap table (C1, C2, C3) with arrow-key tabs.

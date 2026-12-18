@@ -60,7 +60,7 @@ export default function WorkDialog({ work, onClose }: { work: Work | null; onClo
       onClose={onClose}
       onClick={(e) => e.target === ref.current && ref.current?.close()}
       aria-labelledby="work-title"
-      className="m-auto w-[min(1100px,94vw)] max-h-[92vh] bg-ink text-parchment border border-parchment/15 p-0"
+      className="m-auto w-[min(1100px,94vw)] max-h-[92vh] overflow-y-auto md:overflow-hidden bg-ink text-parchment border border-parchment/15 p-0"
     >
       {work && (
         <div className="grid md:grid-cols-[1.3fr_1fr]">
@@ -94,7 +94,7 @@ export default function WorkDialog({ work, onClose }: { work: Work | null; onClo
             <p className="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-[0.2em] text-dust/80">{work.image ? "Logo" : "Generated plate"}</p>
           </div>
 
-          <div className="overflow-y-auto p-7 md:max-h-[92vh]">
+          <div className="p-5 sm:p-7 md:max-h-[92vh] md:overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-ember">{work.discipline}</p>
               <button type="button" onClick={() => ref.current?.close()} className={btn} aria-label="Close">✕</button>
