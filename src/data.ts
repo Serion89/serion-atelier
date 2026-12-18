@@ -1,0 +1,172 @@
+export const disciplines = ["Language", "Compiler", "AI tools", "Apps", "Data"] as const;
+export type Discipline = (typeof disciplines)[number];
+
+export interface Work {
+  id: string;
+  title: string;
+  subtitle: string;
+  discipline: Discipline;
+  stack: string;
+  summary: string;
+  notes: string[];
+  link?: string;
+  /** A real logo from /public; otherwise a generated plate is drawn. */
+  image?: string;
+  snippet?: string;
+}
+
+const GH = "https://github.com/Serion89";
+
+export const works: Work[] = [
+  {
+    id: "salivo",
+    title: "Salivo",
+    subtitle: "A systems language that compiles itself",
+    discipline: "Language",
+    stack: "Salivo · LLVM · Kiln",
+    image: "salivo-logo.svg",
+    summary:
+      "A compiled language for CLIs, web backends, browser frontends and desktop games, with one standard library and one toolchain. Memory is owned and freed deterministically, with no garbage collector.",
+    notes: [
+      "The production compiler, Stage 3, is written in Salivo.",
+      "Every change passes a three-generation bootstrap: C2 must equal C3, bit for bit.",
+      "Standard library: HTTP/1.1 and HTTP/2 server, PostgreSQL, MySQL and SQLite drivers, reactive WebAssembly UI, OpenGL windows, a 2D game engine.",
+      "Ships as a Windows SDK with installer, VS Code extension and language server.",
+    ],
+    link: `${GH}/Salivo`,
+    snippet: `><salivo.std.core::{outln};
+
+func main() -> int {
+    let name = "Salivo";
+    outln($"Hello from {name:upper}");
+    return 0;
+}`,
+  },
+  {
+    id: "kiln",
+    title: "Kiln",
+    subtitle: "Salivo's own native backend, no LLVM",
+    discipline: "Compiler",
+    stack: "Salivo · x86-64",
+    image: "kiln-logo.png",
+    summary:
+      "A code generator written from scratch that turns Salivo's SSA into machine code directly. It is measured program by program against the LLVM build of the same program.",
+    notes: [
+      "First or tied first in 6 of 14 benchmarks against C, Rust, Zig and Go.",
+      "Hash table: 7.09 ms, ahead of Zig (8.29), Rust (10.54) and C (12.85).",
+      "Matrix multiply 512x512: 8.90 ms in a 34 KB binary.",
+      "Emits debug info: PDB on Windows, DWARF on Linux.",
+    ],
+    link: `${GH}/salivo-compiler`,
+  },
+  {
+    id: "codeui",
+    title: "CodeUI",
+    subtitle: "The honest coding environment for computer labs",
+    discipline: "Apps",
+    stack: "Desktop IDE · Windows, Linux, macOS",
+    image: "codeui-logo.png",
+    summary:
+      "A lightweight, Linux-first desktop IDE for college labs. Practical exams no longer force students back to Notepad or nano to prevent AI cheating.",
+    notes: [
+      "Syntax highlighting, project trees and an integrated terminal.",
+      "No autocomplete, no code suggestions and no AI assistance, by design.",
+      "Process supervision and isolation for lab-safe execution.",
+      "Native installers: Windows, .deb, AppImage and macOS.",
+    ],
+  },
+  {
+    id: "chef",
+    title: "Head Chef",
+    subtitle: "Claude at max efficiency",
+    discipline: "AI tools",
+    stack: "Claude Code skill",
+    summary:
+      "A Claude Code skill where your model is the head chef: cheap Haiku reads, Sonnet builds, everyone talks terse. Built for Pro users and tight budgets.",
+    notes: [
+      "The head chef plans, reviews and does the final pass.",
+      "Small models read and map; mid-tier models edit and build.",
+    ],
+    link: `${GH}/head-chef`,
+  },
+  {
+    id: "hates",
+    title: "Claude Hates You",
+    subtitle: "Your project's biggest hater",
+    discipline: "AI tools",
+    stack: "Claude Code skill",
+    summary: "A skill that turns Claude into a hostile reviewer that hunts every flaw it can find in a project, a decision or a proposal.",
+    notes: ["Adversarial review, on purpose.", "Pairs with Head Chef for a build-then-break loop."],
+    link: `${GH}/Claude-hates-you`,
+  },
+  {
+    id: "gamevault",
+    title: "GameVault",
+    subtitle: "A 3D game collection manager",
+    discipline: "Apps",
+    stack: "React · Electron · Capacitor",
+    summary: "A premium game library with infinite 3D scrolling that syncs between PC and mobile.",
+    notes: ["One codebase for desktop (Electron) and phone (Capacitor).", "Infinite 3D scroll through the collection."],
+    link: `${GH}/GameVault`,
+  },
+  {
+    id: "corpus",
+    title: "Salivo AI Corpus",
+    subtitle: "Verified code for training models",
+    discipline: "Data",
+    stack: "Python · Salivo",
+    summary: "Verified Salivo (.sal) code and datasets for training and fine-tuning language models on a new language.",
+    notes: ["Every sample is checked by the compiler before it goes in."],
+    link: `${GH}/salivo-ai-corpus`,
+  },
+];
+
+/** The compiler pipeline, shown in the pinned scroll section. */
+export const pipeline = [
+  { name: "Lexer", path: "compiler/stage3/lexer.sal", text: "Source text becomes tokens: the >< import operator, $\"...\" templates, 1_000_000 literals." },
+  { name: "Pratt parser", path: "compiler/stage3/parser.sal", text: "Tokens become a syntax tree. Precedence climbing handles postfix ? and :upper converters." },
+  { name: "Semantic analysis", path: "compiler/stage3/semantic.sal", text: "Types, scopes and ownership. String literals coerce to StrSlice or String where needed." },
+  { name: "HIR", path: "compiler/stage3/hir.sal", text: "The tree is lowered to a simpler form. ? becomes an early return; Drop calls are placed at scope exits." },
+  { name: "SSA optimizer", path: "compiler/stage3/ssa.sal", text: "Constant propagation, value numbering, loop-invariant motion and dead-code removal over the whole program." },
+  { name: "LLVM or Kiln", path: "--backend llvm | kiln", text: "The same SSA goes to LLVM, or to Kiln, Salivo's own backend, which writes x86-64 directly." },
+  { name: "Binary", path: "app.exe · app.wasm", text: "A native executable of a few dozen KB, or WebAssembly for the browser." },
+];
+
+/** From BENCHMARKS.md, measured 2026-12-06, Windows x86-64. Compute time, lower is better. */
+export const benchmarks = [
+  {
+    name: "Hash table",
+    detail: "500,000 inserts and lookups, same algorithm in every language",
+    rows: [
+      ["Salivo · Kiln", 7.09],
+      ["Salivo · LLVM", 7.63],
+      ["Zig 0.13", 8.29],
+      ["Rust 1.93", 10.54],
+      ["C (Clang 16)", 12.85],
+      ["Go 1.22", 14.3],
+    ] as [string, number][],
+  },
+  {
+    name: "Matrix multiply",
+    detail: "512x512 doubles, triple loop",
+    rows: [
+      ["Salivo · Kiln", 8.9],
+      ["Salivo · LLVM", 9.03],
+      ["C (Clang 16)", 9.31],
+      ["Rust 1.93", 9.54],
+      ["Zig 0.13", 9.67],
+      ["Go 1.22", 41.22],
+    ] as [string, number][],
+  },
+];
+
+/** Lower-case and strip accents, so "cafe" finds "café". */
+export function fold(text: string): string {
+  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}
+
+export function matches(work: Work, query: string): boolean {
+  const q = fold(query.trim());
+  if (!q) return true;
+  return fold([work.title, work.subtitle, work.summary, work.discipline, work.stack, ...work.notes].join(" ")).includes(q);
+}
