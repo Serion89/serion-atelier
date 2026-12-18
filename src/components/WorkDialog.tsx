@@ -113,10 +113,19 @@ export default function WorkDialog({ work, onClose }: { work: Work | null; onClo
                 <code>{work.snippet}</code>
               </pre>
             )}
-            {work.link && (
-              <a href={work.link} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 border-b border-ember pb-1 font-mono text-sm hover:text-ember">
-                View on GitHub ↗
-              </a>
+            {(work.site || work.link) && (
+              <div className="mt-8 flex flex-wrap items-center gap-6">
+                {work.site && (
+                  <a href={work.site.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b border-ember pb-1 font-mono text-sm text-ember hover:text-parchment">
+                    {work.site.label} ↗
+                  </a>
+                )}
+                {work.link && (
+                  <a href={work.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b border-ember pb-1 font-mono text-sm hover:text-ember">
+                    View on GitHub ↗
+                  </a>
+                )}
+              </div>
             )}
           </div>
         </div>

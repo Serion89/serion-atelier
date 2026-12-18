@@ -10,6 +10,7 @@ export interface Work {
   summary: string;
   notes: string[];
   link?: string;
+  site?: { label: string; url: string };
   /** A real logo from /public; otherwise a generated plate is drawn. */
   image?: string;
   snippet?: string;
@@ -34,6 +35,7 @@ export const works: Work[] = [
       "Ships as a Windows SDK with installer, VS Code extension and language server.",
     ],
     link: `${GH}/Salivo`,
+    site: { label: "salivo.pages.dev", url: "https://salivo.pages.dev" },
     snippet: `><salivo.std.core::{outln};
 
 func main() -> int {
@@ -74,11 +76,13 @@ func main() -> int {
       "Process supervision and isolation for lab-safe execution.",
       "Native installers: Windows, .deb, AppImage and macOS.",
     ],
+    link: `${GH}/CodeUI`,
   },
   {
     id: "chef",
     title: "Head Chef",
     subtitle: "Claude at max efficiency",
+    image: "headchef-logo.svg",
     discipline: "AI tools",
     stack: "Claude Code skill",
     summary:
@@ -242,3 +246,24 @@ export const skills: { area: string; shown: string; items: { name: string; ids: 
     ],
   },
 ];
+
+export const contact = {
+  email: "serionkasmorv@gmail.com",
+  github: GH,
+  availability: "Available for freelance projects and full-time roles",
+};
+
+export const liveSites = [
+  {
+    title: "Salivo Ecosystem",
+    host: "demosalivoeco.pages.dev",
+    url: "https://demosalivoeco.pages.dev",
+    detail: "Interactive 3D showcase of the seven Salivo systems: language, Kiln backend, Kasiel VCS, Siara forge, Cieri LLM, Csotic IDE, and Sasila OS.",
+  },
+  {
+    title: "Download Salivo",
+    host: "salivo.pages.dev",
+    url: "https://salivo.pages.dev",
+    detail: "Official SDK download site, written in Salivo itself and compiled to WebAssembly.",
+  },
+] as const;
